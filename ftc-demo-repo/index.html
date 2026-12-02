@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Concept - From Entrepreneur to CEO</title>
+<style>
+:root{--accent:#2563eb;--ink:#0a0a0a;--mute:#525252;--line:#e5e5e5;--soft:#f5f5f4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input{font-family:inherit}
+.banner{background:#0a0a0a;color:#d4d4d4;font-size:13px;padding:8px 24px;text-align:center}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ececec}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 56px;flex-wrap:wrap;gap:12px}
+.logo{font-weight:800;font-size:19px;letter-spacing:-0.02em}
+.links{display:flex;gap:28px;align-items:center;font-size:15px;color:#333;flex-wrap:wrap}
+.links a{text-decoration:none}
+.pill{background:#0a0a0a;color:#fff!important;padding:11px 20px;border-radius:999px;font-weight:600}
+section{padding:96px 56px;box-sizing:border-box}
+.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 20px;text-align:center}
+h1{margin:0 auto 24px;max-width:980px;font-size:76px;line-height:1.02;letter-spacing:-0.035em;font-weight:800;text-align:center}
+h2{margin:0 0 16px;font-size:52px;letter-spacing:-0.03em;font-weight:800}
+.lede{margin:0 auto 40px;max-width:600px;font-size:20px;line-height:1.55;color:#404040;text-align:center}
+.center{text-align:center}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:18px 32px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--ink);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.photos{display:flex;gap:20px;flex-wrap:wrap}
+.photos div{flex:1 1 300px;height:360px;border-radius:24px}
+.note{font-size:13px;color:#737373;text-align:center;margin:16px 0 0}
+.stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;text-align:center}
+.stats div{flex:1 1 200px}
+.stats p:first-child{margin:0;font-size:56px;font-weight:800;letter-spacing:-0.03em}
+.stats p:last-child{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.soft{background:var(--soft)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab{padding:12px 22px;border-radius:999px;font-size:15px;font-weight:600;border:1px solid #d4d4d4;background:#fff;color:var(--ink);cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{display:flex;gap:40px;flex-wrap:wrap;background:#fff;border-radius:24px;padding:48px}
+.card .main{flex:1 1 420px;min-width:0}
+.card h3{margin:0 0 14px;font-size:34px;letter-spacing:-0.02em;font-weight:800}
+.card .body{margin:0 0 28px;font-size:18px;line-height:1.6;color:#404040}
+.card ul{margin:0 0 32px;padding:0;list-style:none;display:grid;gap:12px}
+.card li{display:flex;gap:12px;font-size:16px}
+.card li span{color:var(--accent);font-weight:800}
+.price{flex:0 1 300px;min-width:0;background:#fafaf9;border-radius:20px;padding:32px;align-self:flex-start}
+.price .lbl{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:0.1em;color:var(--mute)}
+.price .amt{margin:0 0 16px;font-size:36px;font-weight:800;letter-spacing:-0.02em}
+.price .nt{margin:0;font-size:14px;line-height:1.6;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.step{border-top:2px solid var(--ink);padding-top:20px}
+.step .n{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--accent)}
+.step h3{margin:0 0 10px;font-size:22px;font-weight:700}
+.step p{margin:0;font-size:15px;line-height:1.6;color:var(--mute)}
+.dark-sec{background:var(--ink);color:#fff}
+.fit{display:flex;gap:64px;flex-wrap:wrap}
+.fit .l{flex:1 1 360px;min-width:0}
+.fit .l h2{line-height:1.05}
+.fit .l p{font-size:18px;line-height:1.6;color:#d4d4d4;margin:0}
+.quiz{flex:1 1 480px;min-width:0;background:#171717;border-radius:24px;padding:40px}
+.quiz .q{margin:0 0 20px;font-size:20px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:16px 20px;border-radius:12px;font-size:16px;border:1px solid #404040;background:#262626;color:#fff;cursor:pointer}
+.opt.on{background:#fff;color:var(--ink);border-color:#fff}
+.result{margin-top:24px;padding:22px;border-radius:14px;background:var(--ink)}
+.result .k{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:#a3a3a3}
+.result .v{margin:0;font-size:16px;line-height:1.6}
+.faq{max-width:860px;margin:0 auto}
+.faq .item{border-bottom:1px solid var(--line)}
+.faq .item:first-child{border-top:1px solid var(--line)}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;padding:24px 0;text-align:left;font-size:19px;font-weight:600;color:var(--ink);cursor:pointer}
+.faq .ic{font-size:24px;color:var(--mute)}
+.faq .ans{display:none;padding:0 0 24px;font-size:16px;line-height:1.7;color:#404040}
+.faq .item.open .ans{display:block}
+.cta{background:var(--accent);color:#fff;text-align:center}
+.cta h2{max-width:900px;margin:0 auto 18px;font-size:64px;line-height:1.02}
+.cta p.sub{max-width:560px;margin:0 auto 36px;font-size:19px;line-height:1.6;opacity:.92}
+.signup{max-width:520px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;background:#fff;border-radius:999px;padding:8px}
+.signup input{flex:1 1 240px;min-width:0;padding:14px 20px;border-radius:999px;border:none;font-size:16px;color:var(--ink);outline:none}
+.signup button{background:var(--ink);color:#fff;padding:14px 24px;border-radius:999px;border:none;font-size:15px;font-weight:600;cursor:pointer}
+.cta .small{margin:16px 0 0;font-size:13px;opacity:.85}
+footer{padding:64px 56px 40px;font-size:14px;color:#404040}
+.cols{display:flex;gap:48px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.cols > div{flex:1 1 160px}
+.cols h4{margin:0 0 14px;font-size:14px;color:var(--ink)}
+.cols p{margin:0 0 8px}
+.legal{max-width:1200px;margin:48px auto 0;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#737373}
+@media (max-width:768px){
+  nav{padding:14px 20px}section{padding:64px 20px}
+  h1{font-size:44px}h2{font-size:36px}.cta h2{font-size:42px}
+  .card{padding:28px}.quiz{padding:24px}
+  .links a:not(.pill){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">Demo concept by Gavin Lao. Sample copy and placeholders. Not affiliated with or endorsed by From Entrepreneur to CEO.</div>
+
+<header>
+  <nav>
+    <div class="logo">From Entrepreneur to CEO</div>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#fit">Find your fit</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="pill">Book a call &rarr;</a>
+    </div>
+  </nav>
+</header>
+
+<section style="padding-top:96px;padding-bottom:80px">
+  <p class="eyebrow">Business management consulting</p>
+  <h1>Stop working in your business. Start running it.</h1>
+  <p class="lede">Sample intro: who this is for and the specific result they get. Replace with the consultant's own words.</p>
+  <div class="btns">
+    <a href="#contact" class="btn dark">Book a free 20-minute call &rarr;</a>
+    <a href="#fit" class="btn">Find your fit</a>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="photos">
+    <div style="background:linear-gradient(160deg,#2563eb33,#f5f5f4)"></div>
+    <div style="background:linear-gradient(200deg,#e7e5e4,#fafaf9)"></div>
+    <div style="background:linear-gradient(160deg,#f5f5f4,#2563eb22)"></div>
+  </div>
+  <p class="note">[Replace with photos of the consultant, the workspace, or client sessions]</p>
+</section>
+
+<section style="padding-top:0">
+  <div class="stats">
+    <div><p>[##]</p><p>Sample stat label</p></div>
+    <div><p>[##]</p><p>Sample stat label</p></div>
+    <div><p>[##]</p><p>Sample stat label</p></div>
+  </div>
+  <p class="note">Replace stats only with numbers the consultant can verify.</p>
+</section>
+
+<section id="services" class="soft">
+  <div class="wrap">
+    <h2>Pick the help you need</h2>
+    <p style="margin:0 0 40px;font-size:18px;color:var(--mute);max-width:640px">Three ways to work together, from a one-time plan to ongoing support.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="card" id="svc"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2 style="margin-bottom:48px">How it works</h2>
+    <div class="steps">
+      <div class="step"><p class="n">Step 01</p><h3>Free call</h3><p>A 20-minute conversation about where the business is and what is getting in the way.</p></div>
+      <div class="step"><p class="n">Step 02</p><h3>Custom plan</h3><p>You get a written plan with the priorities and next moves, scoped to your situation.</p></div>
+      <div class="step"><p class="n">Step 03</p><h3>Working sessions</h3><p>Regular sessions to put the plan into action and adjust as results come in.</p></div>
+      <div class="step"><p class="n">Step 04</p><h3>Review and grow</h3><p>Progress check-ins and a clear next phase when the first goals are met.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fit" class="dark-sec">
+  <div class="wrap fit">
+    <div class="l">
+      <h2>Find your fit in ten seconds.</h2>
+      <p>Answer one question and get the next step that makes sense for you.</p>
+    </div>
+    <div class="quiz">
+      <p class="q">Where do most of your customers come from today?</p>
+      <div class="opts" id="opts"></div>
+      <div class="result">
+        <p class="k">Recommended next step</p>
+        <p class="v" id="result">Pick an option above to see your next step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq">
+    <h2 style="margin-bottom:36px">Questions</h2>
+    <div class="item"><button data-faq="0"><span>How long does it take to get started?</span><span class="ic">+</span></button><div class="ans">Sample answer: timeline from first call to first session.</div></div>
+    <div class="item"><button data-faq="1"><span>Do I need to already have a website?</span><span class="ic">+</span></button><div class="ans">Sample answer: no. Explain what the process looks like either way.</div></div>
+    <div class="item"><button data-faq="2"><span>What if I am not ready to hire yet?</span><span class="ic">+</span></button><div class="ans">Sample answer: the free call and guide are built for exactly that.</div></div>
+  </div>
+</section>
+
+<section id="contact" class="cta">
+  <h2>Book a free 20-minute call.</h2>
+  <p class="sub">Sample copy: what happens on the call and what the person leaves with, even if they don't hire you.</p>
+  <form class="signup" id="signup">
+    <label for="em" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label>
+    <input id="em" type="email" placeholder="you@company.com" required>
+    <button type="submit" id="joinBtn">Get the guide &rarr;</button>
+  </form>
+  <p class="small">No spam. Unsubscribe anytime.</p>
+</section>
+
+<footer>
+  <div class="cols">
+    <div><h4>From Entrepreneur to CEO</h4><p>Sample tagline.</p></div>
+    <div><h4>Services</h4><p>Business planning</p><p>Offers and pricing</p><p>Ongoing coaching</p></div>
+    <div><h4>Company</h4><p>About</p><p>FAQ</p><p>Contact</p></div>
+    <div><h4>Connect</h4><p>LinkedIn</p><p>Instagram</p></div>
+  </div>
+  <div class="legal"><span>&copy; From Entrepreneur to CEO (sample). Chicago, IL.</span><span>Privacy &middot; Terms</span></div>
+</footer>
+
+<script>
+const services = {
+  plan: { title: 'Business planning', body: 'A written plan with clear goals, the numbers behind them, and the three moves to make next.', bullets: ['90-day priorities', 'Revenue and pricing review', 'A plan you can act on this week'], price: '[YOUR PRICE]', note: 'Sample note: scope, number of sessions, and what is included.' },
+  offers: { title: 'Offers and pricing', body: 'Packages built so customers know exactly what they are buying and what it costs.', bullets: ['Package structure', 'Pricing review', 'Sales page copy'], price: '[YOUR PRICE]', note: 'Sample note: scope, number of sessions, and what is included.' },
+  coach: { title: 'Ongoing coaching', body: 'Regular check-ins to keep the plan moving and hold you accountable to what you committed to.', bullets: ['Monthly one-on-one sessions', 'Progress reviews', 'Direct messages between sessions'], price: '[YOUR PRICE]', note: 'Sample note: monthly commitment and what is included.' }
+};
+const options = {
+  referrals: 'Your site becomes the page referrals check before they call.',
+  social: 'Your site gives followers one place to book, instead of DMs.',
+  none: 'A single site from day one gives you one link to send people to.'
+};
+const labels = { referrals: 'Referrals and word of mouth', social: 'Social media', none: 'Nothing online yet' };
+
+const tabsEl = document.getElementById('tabs');
+const svcEl = document.getElementById('svc');
+function renderServices(key) {
+  const s = services[key];
+  tabsEl.innerHTML = Object.keys(services).map(k =>
+    `<button class="tab ${k === key ? 'on' : ''}" data-tab="${k}">${services[k].title}</button>`).join('');
+  svcEl.innerHTML = `
+    <div class="main">
+      <h3>${s.title}</h3>
+      <p class="body">${s.body}</p>
+      <ul>${s.bullets.map(b => `<li><span>&#10003;</span>${b}</li>`).join('')}</ul>
+      <a href="#contact" class="btn dark">Book about this &rarr;</a>
+    </div>
+    <div class="price">
+      <p class="lbl">Investment</p>
+      <p class="amt">${s.price}</p>
+      <p class="nt">${s.note}</p>
+    </div>`;
+}
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]');
+  if (b) renderServices(b.dataset.tab);
+});
+renderServices('plan');
+
+const optsEl = document.getElementById('opts');
+function renderOpts(sel) {
+  optsEl.innerHTML = Object.keys(labels).map(k =>
+    `<button class="opt ${k === sel ? 'on' : ''}" data-opt="${k}">${labels[k]}</button>`).join('');
+  document.getElementById('result').textContent = sel ? options[sel] : 'Pick an option above to see your next step.';
+}
+optsEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-opt]');
+  if (b) renderOpts(b.dataset.opt);
+});
+renderOpts(null);
+
+document.querySelectorAll('.faq button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.toggle('open');
+    btn.querySelector('.ic').textContent = open ? '−' : '+';
+  });
+});
+
+document.getElementById('signup').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('joinBtn').textContent = 'You are on the list';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
